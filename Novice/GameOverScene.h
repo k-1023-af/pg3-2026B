@@ -7,4 +7,10 @@ public:
 	void Update() override;
 	void Draw() override;
 
+private:
+	InputManager* inputManager_;
+
+	uint32_t textureHandle_;
+	KamataEngine::Sprite* sprite_;
+
 };

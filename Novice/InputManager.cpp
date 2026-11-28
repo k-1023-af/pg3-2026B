@@ -16,7 +16,7 @@ void InputManager::Update() {
 
 bool InputManager::isPress(GameAction action) { return IsPressedRaw(keys_, action); }
 
-bool InputManager::IsPressMouse(GameAction action) { return IsPressedRawMouse(mouseNumber_, action) }
+bool InputManager::IsPressMouse(GameAction action) { return IsPressedRawMouse(mouseNumber_, action); }
 
 bool InputManager::IsTrigger(GameAction action) {
 	bool nowKey = IsPressedRaw(keys_, action);

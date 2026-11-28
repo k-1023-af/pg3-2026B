@@ -15,8 +15,6 @@ enum class GameAction {
 
 };
 
-
-
 class InputManager {
 public:
 	static InputManager* GetInstance();
