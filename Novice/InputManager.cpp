@@ -1,6 +1,6 @@
 #include "InputManager.h"
 
-InputManager* InputManager::GetInstance() { 
+InputManager* InputManager::GetInstance() { /// <-- Singleton Pattern
 	static InputManager instance;
 
 	return &instance;
@@ -8,6 +8,7 @@ InputManager* InputManager::GetInstance() {
 
 void InputManager::Update() {
 	preKeys_ = keys_;
+	//Novice::GetHitKeyStateAll(reinterpret_cast<char*>(keys_.data()));
 	keys_ = KamataEngine::Input::GetInstance()->GetAllKey();
 
 	preMouseNumber_ = mouseNumber_;

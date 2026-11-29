@@ -1,5 +1,8 @@
 #pragma once
 #include "IScene.h"
+#include "Player.h"
+#include "Enemy.h"
+#include "Bullet.h"
 
 class StageScene : public IScene {
 public:
@@ -13,8 +16,8 @@ private:
 	uint32_t textureHandle_;
 	KamataEngine::Sprite* sprite_;
 
-	KamataEngine::Vector2 player_ = {5.0f, 5.0f};
-	KamataEngine::Vector2 enemy_ = {8.0f, 8.0f};
-	float playerBullet_ = 4.0f;
+	Player player_;
+	Enemy enemy_;
+	Bullet playerBullets_[5];
 };
 

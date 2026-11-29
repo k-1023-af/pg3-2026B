@@ -12,6 +12,5 @@ private:
 
     uint32_t textureHandle_;
     KamataEngine::Sprite* sprite_;
-
 };
 

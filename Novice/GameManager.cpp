@@ -7,18 +7,20 @@ GameManager::GameManager()
 	sceneArr_[CLEAR] = std::make_unique<ClearScene>();
 
 	currentSceneNo_ = TITLE;
+	prevSceneNo_ = TITLE;
 
 	inputManager_ = InputManager::GetInstance();
 }
 
-GameManager::~GameManager()
-{
+GameManager::~GameManager() {
 }
 
 int GameManager::Run()
 {
 	while (Novice::ProcessMessage() == 0) {
 		Novice::BeginFrame();
+
+		inputManager_->Update();
 
 		prevSceneNo_ = currentSceneNo_;
 		currentSceneNo_ = sceneArr_[currentSceneNo_]->GetSceneNo();
@@ -36,8 +38,6 @@ int GameManager::Run()
 			inputManager_->GetKeys()[DIK_ESCAPE] != 0) {
 			break;
 		}
-
-		
-
 	}
+	return 0;
 }

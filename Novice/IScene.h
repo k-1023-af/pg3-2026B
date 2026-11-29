@@ -2,7 +2,7 @@
 #include "KamataEngine.h"
 #include "InputManager.h"
 
-enum SCENE {TITLE, STAGE, CLEAR, GAMEOVER};
+enum SCENE {TITLE, STAGE, CLEAR};
 
 class IScene
 {

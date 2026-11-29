@@ -1,7 +1,10 @@
 #include "ClearScene.h"
 
 void ClearScene::Init() {
+	textureHandle_ = KamataEngine::TextureManager::Load("./Resources/Clear.png");
+	sprite_ = KamataEngine::Sprite::Create(textureHandle_, {0.0f, 0.0f});
 
+	inputManager_ = InputManager::GetInstance();
 }
 
 void ClearScene::Update() {
@@ -10,4 +13,9 @@ void ClearScene::Update() {
 	}
 }
 
-void ClearScene::Draw() {}
+void ClearScene::Draw() {
+	//draw clear scene
+	KamataEngine::Sprite::PreDraw();
+	sprite_->Draw();
+	KamataEngine::Sprite::PostDraw();
+}
