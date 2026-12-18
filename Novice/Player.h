@@ -1,18 +1,21 @@
 #pragma once
-#include "Entity.h"
+//#include "Entity.h"
 #include "InputManager.h"
 #include "Bullet.h"
 
-class Player : public Entity {
+class Player {
 public:
-	void Init() override;
-	void Update() override;
-	void Draw() override;
+	void Init();
+	void Update();
+	void Draw();
 
-	void Shoot(Bullet* bullets, int bulletCount);
+	void MoveRight();
+	void MoveLeft();
+
+	//void Shoot(Bullet* bullets, int bulletCount);
 
 private:
-	InputManager* input_ = nullptr;
+	//InputManager* input_ = nullptr;
 
-	float speed_ = 3.0f;
+	//float speed_ = 3.0f;
 };

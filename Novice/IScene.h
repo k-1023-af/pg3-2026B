@@ -1,6 +1,5 @@
 #pragma once
 #include "KamataEngine.h"
-#include "InputManager.h"
 
 enum SCENE {TITLE, STAGE, CLEAR};
 
