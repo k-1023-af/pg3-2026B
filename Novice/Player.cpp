@@ -5,6 +5,8 @@ void Player::Init() {
 	//pos_ = {100.0f, 100.0f};
 	//width_ = height_ = 32.0f;
 	//isAlive_ = true;
+
+	pos_ = {640.0f, 360.0f};
 }
 
 void Player::Update() {
@@ -30,13 +32,15 @@ void Player::Update() {
 	//
 	//pos_.x += velocity_.x * speed_;
 	//pos_.y += velocity_.y * speed_;
+
+	
 }
 
 void Player::Draw() {
 	//if (!isAlive_) return;
 	//
 	//// draw player
-	//Novice::DrawBox((int)pos_.x - (int)width_ / 2, (int)pos_.y - (int)height_ / 2, (int)width_, (int)height_, 0.0f, WHITE, kFillModeSolid);
+	Novice::DrawBox((int)pos_.x - (int)size_.x / 2, (int)pos_.y - (int)size_.y / 2, (int)size_.x, (int)size_.y, 0.0f, WHITE, kFillModeSolid);
 }
 
 void Player::MoveRight() { 
@@ -45,6 +49,14 @@ void Player::MoveRight() {
 
 void Player::MoveLeft() { 
 	this->pos_.x -= this->speed_; 
+}
+
+void Player::MoveUp() { 
+	this->pos_.y -= this->speed_; 
+}
+
+void Player::MoveDown() { 
+	this->pos_.y += this->speed_; 
 }
 
 //void Player::Shoot(Bullet* bullets, int bulletCount) { 

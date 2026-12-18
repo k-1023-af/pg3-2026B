@@ -1,7 +1,11 @@
 #pragma once
-//#include "Entity.h"
-#include "InputManager.h"
-#include "Bullet.h"
+#include "InputHandler.h"
+#include <Novice.h>
+
+struct Vector2 {
+	float x;
+	float y;
+};
 
 class Player {
 public:
@@ -11,11 +15,13 @@ public:
 
 	void MoveRight();
 	void MoveLeft();
-
-	//void Shoot(Bullet* bullets, int bulletCount);
+	void MoveUp();
+	void MoveDown();
 
 private:
-	//InputManager* input_ = nullptr;
+	InputHandler* input_ = nullptr;
 
-	//float speed_ = 3.0f;
+	Vector2 size_ = {32.0f, 32.0f};
+	Vector2 pos_ = {0.0f, 0.0f};
+	float speed_ = 3.0f;
 };

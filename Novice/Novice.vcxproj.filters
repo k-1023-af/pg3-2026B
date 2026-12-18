@@ -29,9 +29,6 @@
     <ClCompile Include="Player.cpp">
       <Filter>KamataEngine</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>KamataEngine</Filter>
-    </ClCompile>
     <ClCompile Include="ICommand.cpp">
       <Filter>KamataEngine</Filter>
     </ClCompile>
@@ -124,7 +121,6 @@
     <ClInclude Include="IScene.h" />
     <ClInclude Include="StageScene.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Enemy.h" />
     <ClInclude Include="ICommand.h" />
     <ClInclude Include="InputHandler.h" />
   </ItemGroup>
