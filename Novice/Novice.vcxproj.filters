@@ -35,6 +35,24 @@
     <ClCompile Include="InputHandler.cpp">
       <Filter>KamataEngine</Filter>
     </ClCompile>
+    <ClCompile Include="IStageSceneCommand.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SelectorCommand.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="UnitCommand.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Selector.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="Unit.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="StageSceneInputHandler.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -123,5 +141,11 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="ICommand.h" />
     <ClInclude Include="InputHandler.h" />
+    <ClInclude Include="IStageSceneCommand.h" />
+    <ClInclude Include="SelectorCommand.h" />
+    <ClInclude Include="UnitCommand.h" />
+    <ClInclude Include="Selector.h" />
+    <ClInclude Include="Unit.h" />
+    <ClInclude Include="StageSceneInputHandler.h" />
   </ItemGroup>
 </Project>

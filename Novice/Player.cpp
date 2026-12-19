@@ -1,11 +1,6 @@
 #include "Player.h"
 
 void Player::Init() {
-	//input_ = InputManager::GetInstance();
-	//pos_ = {100.0f, 100.0f};
-	//width_ = height_ = 32.0f;
-	//isAlive_ = true;
-
 	pos_ = {640.0f, 360.0f};
 }
 
@@ -58,13 +53,3 @@ void Player::MoveUp() {
 void Player::MoveDown() { 
 	this->pos_.y += this->speed_; 
 }
-
-//void Player::Shoot(Bullet* bullets, int bulletCount) { 
-//	
-//	for (int i = 0; i < bulletCount; ++i) {
-//		if (!bullets[i].IsActive()) {
-//			bullets[i].Activate({pos_.x + width_, pos_.y + height_ / 2.0f}, {10.0f, 0});
-//			break;
-//		}
-//	}
-//}

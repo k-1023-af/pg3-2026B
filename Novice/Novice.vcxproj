@@ -190,9 +190,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="ICommand.cpp" />
     <ClCompile Include="InputHandler.cpp" />
     <ClCompile Include="IScene.cpp" />
+    <ClCompile Include="IStageSceneCommand.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Selector.cpp" />
+    <ClCompile Include="SelectorCommand.cpp" />
     <ClCompile Include="StageScene.cpp" />
+    <ClCompile Include="StageSceneInputHandler.cpp" />
+    <ClCompile Include="Unit.cpp" />
+    <ClCompile Include="UnitCommand.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\DirectXGame\3d\Camera.h" />
@@ -225,8 +231,14 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="ICommand.h" />
     <ClInclude Include="InputHandler.h" />
     <ClInclude Include="IScene.h" />
+    <ClInclude Include="IStageSceneCommand.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Selector.h" />
+    <ClInclude Include="SelectorCommand.h" />
     <ClInclude Include="StageScene.h" />
+    <ClInclude Include="StageSceneInputHandler.h" />
+    <ClInclude Include="Unit.h" />
+    <ClInclude Include="UnitCommand.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
