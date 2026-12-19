@@ -1,2 +1,8 @@
 #pragma once
-class IStageSceneCommand {};
+
+class IStageSceneCommand {
+public:
+	virtual ~IStageSceneCommand() = default;
+	virtual void Exec() = 0;
+	virtual void Undo() = 0;
+};

@@ -1,6 +1,5 @@
 #pragma once
 
-
 class Selector;
 
 class Unit {
@@ -17,10 +16,16 @@ public:
 	//==========================================
 	//  Getter
 	//==========================================
+	int GetMapX() const { return mapX_; }
+	int GetMapY() const { return mapY_; }
+	int GetMapSize() const { return mapSize_; }
+	bool IsSelected() const { return isSelected_; }
 
 	//==========================================
 	//  Setter
 	//==========================================
+
+	void SetSelected(bool selected) { isSelected_ = selected; }
 
 private:
 	int mapX_ = 0;
@@ -29,5 +34,4 @@ private:
 	int id = 0;
 
 	bool isSelected_ = false;
-
 };
