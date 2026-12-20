@@ -1,6 +1,3 @@
-#include <cmath>
-#include <cstdio>
-#include <numbers>
 #include "GameManager.h"
 #include <Novice.h>
 
