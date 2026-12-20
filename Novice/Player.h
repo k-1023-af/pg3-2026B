@@ -1,7 +1,6 @@
 #pragma once
 #include "Entity.h"
 #include "ICommand.h"
-//#include "InputManager.h"
 #include "Bullet.h"
 
 class Player : public Entity {
@@ -10,13 +9,15 @@ public:
 	void Update() override;
 	void Draw() override;
 
-	void Move(int x, int y);
-	void Shoot(Bullet* bullets, int bulletCount);
+	void Move(float x, float y);
+	void Shoot();
+	bool CheckBulletCollision(Entity& target);
 
 private:
-	//InputManager* input_ = nullptr;
-
 	float speed_ = 3.0f;
+
+	static const int kMaxBullets = 10;
+	Bullet bullets_[kMaxBullets];
 };
 
 //=========================================================================
@@ -24,11 +25,11 @@ private:
 //=========================================================================
 class MoveCommand : public ICommand {
 public:
-	MoveCommand(Player* player, int x, int y);
+	MoveCommand(Player* player, float x, float y);
 	void Execute() override;
 
 private:
 	Player* player_;
-	int x_;
-	int y_;
+	float x_;
+	float y_;
 };

@@ -2,8 +2,7 @@
 #include "IScene.h"
 #include "InputManager.h"
 #include "Player.h"
-//#include "Enemy.h"
-//#include "Bullet.h"
+#include "Enemy.h"
 
 class StageScene : public IScene {
 public:
@@ -11,17 +10,16 @@ public:
 	~StageScene();
 
 	void Init() override;
-	void Update(char* keys, char* preKeys) override;
+	void Update() override;
 	void Draw() override;
 
 private:
-	InputManager* inputManager_;
+	InputManager* inputManager_ = nullptr;
 
 	//uint32_t textureHandle_;
 	//KamataEngine::Sprite* sprite_;
 
 	Player* player_;
-	//Enemy enemy_;
-	//Bullet playerBullets_[5];
+	Enemy* enemy_;
 };
 

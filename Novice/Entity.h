@@ -19,9 +19,9 @@ public:
 	bool isAlive_ = false;
 
 	bool CheckCollision(const Entity& other) const {
-		return	pos_.x < other.pos_.x + other.width_ && 
-				pos_.x + width_ > other.pos_.x && 
-				pos_.y < other.pos_.y + other.height_ && 
-				pos_.y + height_ > other.pos_.y;
+		return	pos_.x - width_ / 2.0f < other.pos_.x + other.width_ / 2.0f && 
+				pos_.x + width_ / 2.0f > other.pos_.x - other.width_ / 2.0f && 
+				pos_.y - height_ / 2.0f < other.pos_.y + other.height_ / 2.0f && 
+				pos_.y + height_ / 2.0f > other.pos_.y - other.height_ / 2.0f;
 	}
 };

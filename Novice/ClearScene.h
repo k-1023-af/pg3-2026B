@@ -1,16 +1,18 @@
 #pragma once
 #include "IScene.h"
+#include "InputManager.h"
 
 class ClearScene : public IScene {
 public:
+	~ClearScene();
 	void Init() override;
-	void Update(char* keys, char* preKeys) override;
+	void Update() override;
 	void Draw() override;
 
 private:
-	//InputManager* inputManager_;
+	InputManager* inputManager_ = nullptr;
 
-	//uint32_t textureHandle_;
-	//KamataEngine::Sprite* sprite_;
+	uint32_t textureHandle_;
+	KamataEngine::Sprite* sprite_;
 };
 

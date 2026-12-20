@@ -4,6 +4,8 @@ void Bullet::Init() {
 	
 	isAlive_ = false; 
 	width_ = height_ = radius_ * 2.0f;
+
+	velocity_ = {5.0f, 0.0f};
 }
 
 void Bullet::Update() {
@@ -20,8 +22,8 @@ void Bullet::Update() {
 
 void Bullet::Draw() {
 	if (!isAlive_) return;
-	// Draw bullet (circle or small box)
-	Novice::DrawEllipse((int)pos_.x, (int)pos_.y, (int)radius_, (int)radius_, 0.0f, WHITE, kFillModeSolid);
+	// Draw bullet (circle or small box) (offset position to spawn in front of player)
+	Novice::DrawEllipse((int)pos_.x, (int)pos_.y - 16, (int)radius_, (int)radius_, 0.0f, WHITE, kFillModeSolid);
 
 }
 

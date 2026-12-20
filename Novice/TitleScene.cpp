@@ -1,15 +1,19 @@
 #include "TitleScene.h"
 #include <Novice.h>
 
+TitleScene::~TitleScene() { delete inputManager_; }
+
 void TitleScene::Init() { 
 	//textureHandle_ = KamataEngine::TextureManager::Load("./Resources/Title.png");
 	//sprite_ = KamataEngine::Sprite::Create(textureHandle_, {0.0f, 0.0f});
-	//
-	//inputManager_ = InputManager::GetInstance();
+	inputManager_ = new InputManager();
+	inputManager_->UpdateKeyState();
+	inputManager_->ConsumeAllKeys();
 }
 
-void TitleScene::Update(char* keys, char* preKeys) {
-	if (preKeys[DIK_SPACE] == 0 && keys[DIK_SPACE]) {
+void TitleScene::Update() {
+	inputManager_->UpdateKeyState();
+	if (inputManager_->isReturnKeyTriggered()) {
 		sceneNo = STAGE;
 	}
 }
@@ -20,6 +24,6 @@ void TitleScene::Draw() {
 	//sprite_->Draw();
 	//KamataEngine::Sprite::PostDraw();
 
-	Novice::ScreenPrintf(0, 0, "Curernt Scene : Title");
-	Novice::ScreenPrintf(0, 30, "Push Space : Next Scene");
+	Novice::ScreenPrintf(0, 0, "Current Scene : TITLE");
+	Novice::ScreenPrintf(0, 30, "Push ENTER : Next Scene");
 }

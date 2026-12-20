@@ -3,7 +3,7 @@
 #include "StageScene.h"
 #include "TitleScene.h"
 #include "ClearScene.h"
-#include <Novice.h>
+//#include <Novice.h>
 
 GameManager::GameManager()
 {
@@ -14,7 +14,9 @@ GameManager::GameManager()
 	currentSceneNo_ = TITLE;
 	prevSceneNo_ = currentSceneNo_;
 
-	//inputManager_ = InputManager::GetInstance();
+	sceneArr_[currentSceneNo_]->Init();
+
+	inputManager_ = new InputManager();
 }
 
 GameManager::~GameManager() {
@@ -22,16 +24,13 @@ GameManager::~GameManager() {
 
 int GameManager::Run()
 {
-	char keys[256] = {0};
-	char preKeys[256] = {0};
+	inputManager_->UpdateKeyState();
+	inputManager_->ConsumeAllKeys();
 
 	while (Novice::ProcessMessage() == 0) {
 		Novice::BeginFrame();
 
-		memcpy(preKeys, keys, 256);
-		Novice::GetHitKeyStateAll(keys);
-
-		//inputManager_->Update();
+		inputManager_->UpdateKeyState();
 
 		prevSceneNo_ = currentSceneNo_;
 		currentSceneNo_ = sceneArr_[currentSceneNo_]->GetSceneNo();
@@ -40,12 +39,12 @@ int GameManager::Run()
 			sceneArr_[currentSceneNo_]->Init();
 		}
 
-		sceneArr_[currentSceneNo_]->Update(keys, preKeys);
+		sceneArr_[currentSceneNo_]->Update();
 		sceneArr_[currentSceneNo_]->Draw();
 
 		Novice::EndFrame();
 
-		if (preKeys[DIK_ESCAPE] == 0 && keys[DIK_ESCAPE] != 0) {
+		if (inputManager_->isEscKeyTriggered()) {
 			break;
 		}
 	}
